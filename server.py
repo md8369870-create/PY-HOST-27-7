@@ -11,7 +11,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 try: import psutil
 except ImportError: psutil = None
 
-BASE = Path(__file__).parent; WEB = BASE / "web"
+BASE = Path(__file__).parent; WEB = BASE / "web" if (BASE / "web").is_dir() else BASE
 _envf = next((f for f in (BASE / ".env", BASE / "server.env") if f.exists()), None)      # optional local settings file
 if _envf:
     for _l in _envf.read_text().splitlines():
